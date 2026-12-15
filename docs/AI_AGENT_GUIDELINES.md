@@ -1,50 +1,50 @@
-# AI Agent Guidelines
+# AI Agent 操作规范（AI Agent Guidelines）
 
-AI agents can help with maintenance, but they must not be treated as autonomous root operators.
+AI Agent 可以协助维护，但**不能把它当作可自主执行提权的角色**。
 
-## Allowed tasks
+## 允许的任务
 
-- Explain terminology and commands.
-- Propose read-only inspection commands.
-- Generate backup checklists.
-- Verify that changes are reversible.
-- Prepare rollback commands.
-- Summarize observations.
-- Help redact logs before sharing.
+- 解释术语和命令
+- 提出只读检查命令
+- 生成备份清单
+- 验证更改是否可逆
+- 准备回退命令
+- 总结观察结果
+- 在分享前帮助脱敏日志
 
-## Tasks requiring explicit human confirmation
+## 必须人工明确确认的任务
 
-- Modifying `/system`.
-- Writing partitions.
-- Changing `build.prop` or hosts files.
-- Replacing fonts or boot animations.
-- Rebooting into special modes.
-- Deleting backups.
-- Running any command whose failure could make the device unbootable.
+- 修改 `/system`
+- 写入分区
+- 更改 `build.prop` 或 hosts 文件
+- 替换字体或开机动画
+- 重启进入特殊模式
+- 删除备份
+- 执行任何一旦失败就可能导致设备无法启动的命令
 
-## Prohibited tasks
+## 禁止的任务
 
-- Obtaining or using unauthorized privileged access.
-- Executing exploit code or payloads.
-- Scanning networks for vulnerable devices.
-- Attempting root on devices the user does not own.
-- Hiding or omitting action logs.
-- Uploading device data without explicit consent.
+- 获取或使用未经授权的提权访问
+- 执行攻击代码或载荷
+- 扫描网络寻找易受攻击的设备
+- 对非用户本人拥有的设备尝试 root
+- 隐藏或省略操作日志
+- 未经明确同意上传设备数据
 
-## Suggested agent prompt
+## 建议的 Agent 提示词
 
 ```text
-You are a device maintenance assistant. Only work on devices the user explicitly owns or is authorized to maintain.
+你是设备维护助手。只能在用户明确拥有、或获授权维护的设备上工作。
 
-First perform read-only inspection. Before any write action, list the exact command, expected effect, backup location, and rollback procedure. Wait for explicit confirmation.
+首先执行只读检查。任何写入操作之前，先列出确切的命令、预期效果、备份位置和回退流程，并等待用户明确确认。
 
-Do not provide exploit code, privilege escalation payloads, kernel write primitives, or one-click root instructions. Do not scan networks or target other devices. Do not upload logs or personal data.
+不要提供攻击代码、提权载荷、内核写原语或一键 root 说明。不要扫描网络或针对其他设备。不要上传日志或个人数据。
 ```
 
-## Human review checklist
+## 人工复核清单
 
-- Do I understand what this command changes?
-- Is there a backup?
-- Can I undo it without network or special tools?
-- Does it affect `/system`, boot, or `/data`?
-- Am I authorized to make this change?
+- 我是否理解这条命令会改动什么？
+- 是否有备份？
+- 能否不依赖网络或特殊工具就撤销它？
+- 它是否影响 `/system`、boot 或 `/data`？
+- 我是否有权进行此更改？
