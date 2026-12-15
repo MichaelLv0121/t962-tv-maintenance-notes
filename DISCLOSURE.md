@@ -1,14 +1,14 @@
-# Disclosure Status
+# 披露状态（Disclosure Status）
 
-The original research involved a device-specific way to obtain temporary privileged access on a personally owned device.
+最初的研究涉及一台自有设备上、针对特定设备的临时提权方式。
 
-Details are intentionally withheld:
+以下细节有意不予公开：
 
-- no exploit code
-- no kernel addresses or offsets
-- no step-by-step reproduction of the privilege boundary bypass
-- no prebuilt binaries from the research environment
+- 不提供攻击代码
+- 不提供内核地址或偏移
+- 不提供绕过权限边界的分步复现过程
+- 不提供研究环境中生成的预编译二进制文件
 
-A sanitized summary may be published after vendor contact or an agreed disclosure window. Until then, this repository documents only the non-exploit findings: display behavior, font compatibility, boot configuration, backup strategy, and safe operating procedures.
+在与厂商联系或约定的披露窗口结束后，可能会发布脱敏后的技术摘要。在此之前，本仓库只记录**与攻击无关**的发现：显示行为、字体兼容性、开机配置、备份策略与安全操作流程。
 
-If you are a vendor or security researcher and need the sanitized technical summary, open a private, non-public contact request rather than a public issue.
+如果你是厂商或安全研究员，需要脱敏后的技术摘要，请通过私下的非公开渠道联系，而不要开公开 Issue。
