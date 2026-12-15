@@ -1,0 +1,13 @@
+*.img
+*.bin
+*.apk
+*.zip
+*.tar
+*.tar.gz
+*.log
+*.png
+*.jpg
+*.jpeg
+.DS_Store
+__pycache__/
+node_modules/
