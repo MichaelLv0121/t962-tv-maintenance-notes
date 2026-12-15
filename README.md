@@ -1,6 +1,6 @@
 # T962 TV Maintenance Notes
 
-Sanitized, human-reviewed notes from maintaining a personally owned Amlogic T962-based Android TV.
+Sanitized, human-reviewed notes from maintaining a personally owned Haier METRO_T962-class Android TV with an Amlogic T962 SoC.
 
 This project is **not affiliated with, endorsed by, or connected to Haier or Amlogic**. It is a personal research and maintenance record.
 
@@ -13,20 +13,20 @@ Included:
 - Display behavior and framebuffer notes
 - Font compatibility notes
 - Boot animation and boot video configuration notes
-- Read-only inspection and backup/restore script templates
+- Read-only inspection and backup/restore templates
 - AI agent safety guidelines
 
 Explicitly **not included**:
 
 - Privilege escalation payloads or binaries
-- Kernel write primitives, addresses, offsets, or device-specific exploit parameters
+- Kernel write primitives, addresses, offsets, or exploit parameters
 - One-click root tools
 - Vendor firmware images, APKs, logos, or proprietary binaries
 - Personal data, account data, Wi-Fi credentials, UUIDs, MAC addresses, or raw logs
 
 ## Status
 
-This repository documents observations from a single device and firmware build. It is not a general-purpose firmware modification guide. Commands and scripts are examples only; review them before use.
+This repository documents observations from a single device and firmware build. It is not a general-purpose firmware modification guide. Commands and templates are examples only; review them before use.
 
 Use only on devices you own or are explicitly authorized to maintain.
 
@@ -34,23 +34,18 @@ Use only on devices you own or are explicitly authorized to maintain.
 
 ```text
 docs/
-  01-overview.md
-  02-device-notes.md
-  03-backup-and-restore.md
-  04-fonts-and-boot.md
-  05-display-notes.md
-  06-ai-agent-guidelines.md
+  OVERVIEW.md              device notes, backups, fonts, boot, display
+  AI_AGENT_GUIDELINES.md   safe AI agent operating rules
 tools/
-  check_state.sh
-  backup_config.sh
-  restore_config.sh
-  hosts_blocklist.txt
+  MAINTENANCE_TEMPLATES.md  read-only checks, backup/restore templates, hosts example
 SECURITY.md
 DISCLOSURE.md
+LICENSE
+.gitignore
 ```
 
 ## License
 
-Scripts: MIT License.  
+Scripts and templates: MIT License.  
 Documentation: CC BY-SA 4.0.  
 Third-party resource licenses remain with their respective owners.
