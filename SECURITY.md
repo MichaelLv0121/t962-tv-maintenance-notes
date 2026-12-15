@@ -1,28 +1,28 @@
-# Security Policy
+# 安全策略（Security Policy）
 
-This repository does **not** provide unauthorized access to devices.
+本仓库**不提供任何未经授权访问设备的方法**。
 
-## Supported use
+## 支持的使用场景
 
-- Personally owned devices
-- Explicitly authorized maintenance
-- Read-only inspection and reversible configuration changes
+- 本人自有的设备
+- 明确获得授权的维护操作
+- 只读检查与可逆的配置更改
 
-## Not supported
+## 不支持的行为
 
-- Unlocking devices without authorization
-- Bypassing vendor security controls
-- Bulk scanning or automated targeting of devices
-- Publishing exploit primitives or weaponized tooling
+- 未经授权解锁设备
+- 绕过厂商安全机制
+- 批量扫描或自动化 targeting 设备
+- 发布攻击原语或武器化工具
 
-## Reporting
+## 问题反馈
 
-If you believe a security issue affects this device class, report it to the vendor or through a coordinated disclosure channel. Do not publish exploit details before a fix or agreed disclosure timeline.
+如果你认为某类设备存在安全问题，请向厂商或通过协调披露渠道反馈。在修复完成或约定的披露期限之前，请勿公开攻击细节。
 
-This project will not accept pull requests that add:
+本仓库不接受包含以下内容的 Pull Request：
 
-- Exploit code or binaries
-- Kernel write primitives or offsets
-- One-click privilege escalation
-- Vendor binaries or copyrighted assets
-- Personal data or credentials
+- 攻击代码或二进制文件
+- 内核写原语或地址偏移
+- 一键提权工具
+- 厂商二进制文件或受版权保护的素材
+- 个人数据或凭据
