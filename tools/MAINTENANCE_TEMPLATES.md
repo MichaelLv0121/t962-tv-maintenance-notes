@@ -1,26 +1,26 @@
-# Maintenance Templates
+# 维护模板（Maintenance Templates）
 
-These are maintenance templates, not root tools. They do not include exploit code, privilege escalation, kernel write primitives, or one-click rooting.
+这些是维护模板，不是 root 工具。它们不包含攻击代码、提权、内核写原语或一键 root。
 
-`ROOT_PREFIX` is an opaque, user-supplied command prefix for environments where the owner already has an authorized privileged shell. It is empty by default.
+`ROOT_PREFIX` 是一个由用户提供的、不透明的命令前缀，用于设备所有者已拥有授权特权 shell 的环境。默认为空。
 
-## Read-only state check
+## 只读状态检查
 
 ```bash
 ADB=adb SERIAL=192.168.1.10:5555 ./check_state.sh
 ```
 
-The script queries model, Android version, display size, density, boot configuration, mount state, and foreground activity. It does not modify the device.
+脚本会查询机型、Android 版本、显示尺寸、密度、开机配置、挂载状态和前台 Activity，不会修改设备。
 
-## Configuration backup
+## 配置备份
 
 ```bash
 ROOT_PREFIX='' OUT=./config-backup ADB=adb ./backup_config.sh
 ```
 
-Creates a compressed archive on the device and pulls it to the computer. Review the path list before running.
+在设备上创建压缩包并拉取到电脑。运行前请审阅路径清单。
 
-Paths included:
+包含的路径：
 
 - `/system/build.prop`
 - `/system/etc/hosts`
@@ -33,15 +33,15 @@ Paths included:
 - `/data/media/0/Download`
 - `/data/media/0/Documents`
 
-## Configuration restore
+## 配置恢复
 
 ```bash
 ROOT_PREFIX='' ARCHIVE=./config-backup/file.tar.gz ADB=adb ./restore_config.sh
 ```
 
-Pushes a previously created archive back and extracts it. This is not a full partition restore.
+把此前创建的压缩包推回并解压。这不是完整的分区恢复。
 
-## Hosts blocklist example
+## hosts 屏蔽示例
 
 ```
 127.0.0.1 adash.m.taobao.com
@@ -50,10 +50,10 @@ Pushes a previously created archive back and extracts it. This is not a full par
 127.0.0.1 count.atm.youku.com
 ```
 
-Review before use.
+使用前请自行审阅。
 
-## Safety
+## 安全提示
 
-- Use only on devices you own or are authorized to maintain.
-- Keep backups outside the device.
-- Do not add binaries, vendor files, credentials, or exploit material.
+- 仅限用于你本人拥有、或获授权维护的设备。
+- 备份请保存在设备之外。
+- 不要加入二进制文件、厂商文件、凭据或攻击素材。
